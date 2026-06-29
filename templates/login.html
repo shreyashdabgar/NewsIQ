@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake News Detection Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 40%),
+                  radial-gradient(circle at bottom right, rgba(118,75,162,0.3), transparent 30%),
+                  linear-gradient(135deg, #3b4cca 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #2f2f41;
+    }
+
+    .background-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .background-glow::before,
+    .background-glow::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: drift 12s infinite alternate ease-in-out;
+    }
+
+    .background-glow::before {
+      width: 320px;
+      height: 320px;
+      top: 10%;
+      left: 10%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .background-glow::after {
+      width: 260px;
+      height: 260px;
+      bottom: 5%;
+      right: 8%;
+      background: rgba(118, 75, 162, 0.28);
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(20px, -20px) scale(1.05); }
+    }
+
+    .login-container {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 38px 34px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.6);
+      overflow: hidden;
+      z-index: 1;
+      transform: translateY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .login-container:hover {
+      transform: translateY(-6px);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-header h2 {
+      color: #22223b;
+      font-size: 30px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .login-header p {
+      color: #555969;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #555969;
+      font-size: 14px;
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(118, 75, 162, 0.22);
+      background: rgba(246, 246, 255, 0.92);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .input-group input:hover,
+    .input-group input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 10px 25px rgba(118, 75, 162, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .input-group .toggle-password {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #764ba2;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: #5d5d75;
+      font-size: 13px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-me input {
+      width: 18px;
+      height: 18px;
+      accent-color: #764ba2;
+      cursor: pointer;
+    }
+
+    .forgot-password {
+      color: #764ba2;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .forgot-password:hover {
+      color: #3b4cca;
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #4f6ced 0%, #764ba2 100%);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(118, 75, 162, 0.25);
+      background: linear-gradient(135deg, #6278f1 0%, #8a5cc7 100%);
+    }
+
+    .submit-btn.loading {
+      background: #5850d8;
+      cursor: wait;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+      color: #5d5d75;
+      line-height: 1.7;
+    }
+
+    .login-footer a {
+      color: #764ba2;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-footer a:hover {
+      color: #3b4cca;
+    }
+
+    .flash-messages {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <div class="login-container">
+    <div class="login-header">
+      <h2>Fake News Detection</h2>
+      <p>Sign in to access the verification dashboard and keep your feed trusted.</p>
+    </div>
+
+    <div id="form-message" style="display:none;"></div>
+    {% from 'macros.html' import flash_messages %}
+    {{ flash_messages() }}
+
+    <form class="login-form" method="POST" action="{{ url_for('pages.login') }}">
+      <div class="input-group">
+        <label for="email">Email or Username</label>
+        <input type="text" id="email" name="email" placeholder="admin or name@example.com" required autocomplete="username">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+        <button type="button" class="toggle-password" id="togglePassword">Show</button>
+      </div>
+
+      <div class="form-actions">
+        <label class="remember-me">
+          <input type="checkbox" id="remember" name="remember">
+          Remember Me
+        </label>
+        <a href="#" class="forgot-password">Forgot?</a>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Login</button>
+    </form>
+
+    <div class="login-footer">
+      <span>New here? <a href="{{ url_for('pages.register') }}">Create an account</a></span>
+      <br>
+      <a href="{{ url_for('pages.home') }}">Back to home</a>
+    </div>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    const loginForm = document.querySelector('.login-form');
+    const submitBtn = document.getElementById('submitBtn');
+
+    togglePassword.addEventListener('click', () => {
+      const visible = passwordInput.type === 'text';
+      passwordInput.type = visible ? 'password' : 'text';
+      togglePassword.textContent = visible ? 'Show' : 'Hide';
+    });
+
+    loginForm.addEventListener('submit', () => {
+      submitBtn.textContent = 'Signing in...';
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>

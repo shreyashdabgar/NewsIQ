@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake News Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #764ba2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #764ba2;
+    }
+
+    /* Navbar Login Button */
+    .btn-login {
+      background-color: transparent;
+      border: 2px solid #764ba2;
+      color: #764ba2;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #764ba2;
+      color: #ffffff;
+    }
+
+    /* Hero Main Banner Section */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 100px 8%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      max-width: 800px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 35px;
+      max-width: 600px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Hero Call-To-Action Button */
+    .btn-cta {
+      background-color: #ffffff;
+      color: #764ba2;
+      text-decoration: none;
+      padding: 14px 35px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      background-color: #f4f6f9;
+    }
+
+    /* Core Features Grid Section */
+    .features {
+      padding: 80px 8%;
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 32px;
+      color: #222222;
+      margin-bottom: 50px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #333333;
+    }
+
+    .feature-card p {
+      color: #666666;
+      font-size: 15px;
+    }
+
+    /* Workflow Explanation Box */
+    .how-it-works {
+      background-color: #eef2ff;
+      padding: 80px 8%;
+      text-align: center;
+    }
+
+    .how-it-works h2 {
+      font-size: 32px;
+      color: #222222;
+      margin-bottom: 40px;
+    }
+
+    .steps-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background-color: #764ba2;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0 auto 15px auto;
+    }
+
+    .step h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #555555;
+    }
+
+    /* Main Footer Component */
+    .footer {
+      background-color: #222222;
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+
+    .footer p {
+      color: #aaaaaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar Component -->
+ {% from 'macros.html' import nav_links, flash_messages %}
+ {{ nav_links('home') }}
+
+  <!-- Hero Main Introduction Container -->
+  <header class="hero">
+    <h1>Stop Misinformation in Its Tracks with Advanced AI</h1>
+    <p>Verify news articles, social media posts, and online URLs instantly using our machine learning detection models.</p>
+    <a href="{{ url_for('pages.dashboard') if session.get('user_id') else url_for('pages.login') }}" class="btn-cta">Get Started Now</a>
+  </header>
+
+  <div style="padding: 0 8%;">{{ flash_messages() }}</div>
+
+  <!-- Core Solution Features -->
+  <section class="features" id="features">
+    <h2>Core Capabilities</h2>
+    <div class="features-grid">
+      
+      <!-- Card 1 -->
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Text Analysis</h3>
+        <p>Paste paragraphs or full news contents to analyze linguistic patterns and detect bias.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>URL Source Scan</h3>
+        <p>Input source links directly to verify web domains against trusted fact-checking registries.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Linguistic Insights</h3>
+        <p>Receive granular score sheets identifying clickbait phrasing or inflammatory wording markers.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Workflow Guide Area -->
+  <section class="how-it-works" id="how">
+    <h2>How It Works</h2>
+    <div class="steps-container">
+      
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Input Data</h4>
+        <p>Paste the raw article content or link on your private dashboard.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>AI Evaluation</h4>
+        <p>Our Natural Language Processing (NLP) models scan syntax parameters.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Get Report</h4>
+        <p>Review clear percentage risk metrics indicating reliability status.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="footer">
+    <p>&copy; Built for Fake News Detection Analysis.</p>
+  </footer>
+
+</body>
+</html>

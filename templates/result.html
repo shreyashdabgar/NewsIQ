@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthGuard - Analysis Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #667eea;
+      color: #333333;
+      
+      min-height: 100vh;
+    }
+ /* Header & Navigation Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #764ba2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #764ba2;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      background-color: transparent;
+      border: 2px solid #764ba2;
+      color: #764ba2;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #764ba2;
+      color: #ffffff;
+    }
+
+    /* Page Hero Banner Section */
+    .hero-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .hero-banner h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero-banner p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    
+   
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .result-header {
+      margin-bottom: 30px;
+    }
+
+    .result-header h1 {
+      font-size: 28px;
+      color: #222222;
+    }
+
+    /* Grid Layout for Cards */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Common Card Style */
+    .card {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Score Meter Card */
+    .score-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+    }
+
+    /* Circular Progress Bar */
+    .circular-progress {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+    
+      background: conic-gradient(#ff4d4d var(--progress, 85%), #eef2ff 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .circular-progress::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      background-color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .score-value {
+      position: relative;
+      font-size: 32px;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    /* Status Label Badge */
+    .status-badge {
+      padding: 8px 24px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .status-fake {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .status-real {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    /* Breakdown Details Card */
+    .details-card h3 {
+      font-size: 20px;
+      color: #222222;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 8px;
+    }
+
+    .scanned-text {
+      background-color: #f8fafc;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      border-left: 4px solid #cccccc;
+    }
+
+    .metrics-list {
+      list-style: none;
+    }
+
+    .metrics-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 15px;
+    }
+
+    .metrics-list li span:last-child {
+      font-weight: bold;
+    }
+
+    /* Actions Footer Buttons */
+    .actions-bar {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #555555;
+      border: 1px solid #cccccc;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f8fafc;
+      color: #333333;
+    }
+  </style>
+</head>
+<body>
+
+  {% from 'macros.html' import nav_links, flash_messages %}
+  {{ nav_links('result') }}
+  
+
+  <!-- Main Content Workspace -->
+  <main class="main-content">
+    <div class="result-header">
+      <h1>📊 Analysis Report</h1>
+    </div>
+
+    {{ flash_messages() }}
+
+    {% if record %}
+    <div class="result-grid">
+      <div class="card score-card">
+        <h3>Fake News Risk Score</h3>
+        <p style="color: #888888; font-size: 13px; margin-bottom: 20px;">Higher percentage means higher risk</p>
+        
+        <div class="circular-progress" style="--progress: {{ record.fake_score }}%;">
+          <div class="score-value">{{ record.fake_score }}%</div>
+        </div>
+        
+        <div class="status-badge {{ 'status-fake' if record.is_fake else 'status-real' }}">{{ record.status_text }}</div>
+      </div>
+
+      <div class="card details-card">
+        <h3>Submitted Content</h3>
+        <div class="scanned-text">
+          {% if record.source_url %}
+            {{ record.source_url }}<br><br>{{ record.content[:400] }}
+          {% else %}
+            "{{ record.content }}"
+          {% endif %}
+        </div>
+
+        <h3>Model Insights</h3>
+        <ul class="metrics-list">
+          <li><span>Classifier Model</span><span>{{ record.metrics.classifier_model }}</span></li>
+          <li>
+            <span>Sensationalist Words Found</span>
+            <span style="color: {{ '#ff4d4d' if record.is_fake else '#065f46' }};">{{ record.metrics.sensationalist_words }}</span>
+          </li>
+          <li>
+            <span>Source Domain Verification</span>
+            <span style="color: {{ '#ff4d4d' if record.is_fake else '#065f46' }};">{{ record.metrics.source_domain }}</span>
+          </li>
+          <li><span>Linguistic Pattern Match</span><span>{{ record.metrics.linguistic_pattern_match }}</span></li>
+        </ul>
+      </div>
+    </div>
+    {% else %}
+    <div class="card" style="padding: 30px; text-align: center;">
+      <p>No analysis selected. <a href="{{ url_for('pages.dashboard') }}">Run a new scan</a> or view <a href="{{ url_for('pages.history') }}">history</a>.</p>
+    </div>
+    {% endif %}
+
+    <div class="actions-bar">
+      <a href="{{ url_for('pages.dashboard') }}" class="btn btn-primary">🔍 Analyze Another Article</a>
+      <a href="{{ url_for('pages.history') }}" class="btn btn-secondary">📜 View Past Logs</a>
+    </div>
+  </main>
+
+</body>
+</html>

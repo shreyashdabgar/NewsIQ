@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Detection History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #667eea;
+      color: #333333;
+      
+      min-height: 100vh;
+    }
+
+    
+    /* Header & Navigation Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #764ba2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #764ba2;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      background-color: transparent;
+      border: 2px solid #764ba2;
+      color: #764ba2;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #764ba2;
+      color: #ffffff;
+    }
+
+    /* Page Hero Banner Section */
+    .hero-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .hero-banner h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero-banner p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Vertical Timeline Section Layout */
+    .timeline-section {
+      padding: 60px 8%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    /* The vertical center guide line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 31px;
+      width: 4px;
+      background-color: #e2e8f0;
+      border-radius: 2px;
+    }
+
+    .timeline-block {
+      position: relative;
+      margin-bottom: 40px;
+      padding-left: 80px;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+      z-index: 2;
+    }
+
+    .timeline-content {
+      background-color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f1f5f9;
+    }
+
+    .timeline-content h3 {
+      font-size: 20px;
+      color: #222222;
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: #666666;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Footer Layout Component */
+    .footer {
+      background-color: #222222;
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      color: #aaaaaa;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .history-header {
+      margin-bottom: 30px;
+    }
+
+    .history-header h1 {
+      font-size: 28px;
+      color: #222222;
+    }
+
+    .history-header p {
+      color: #666666;
+      margin-top: 5px;
+    }
+
+    /* History Table Card */
+    .history-card {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 15px;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #444444;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #fdfdfd;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .badge-real {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-fake {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Action Link */
+    .view-link {
+      color: #764ba2;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .view-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Top Global Header Menu Navigation Bar -->
+  {% from 'macros.html' import nav_links, flash_messages %}
+  {{ nav_links('history') }}
+    
+
+  <!-- Main Content Workspace -->
+  <main class="main-content">
+    <div class="history-header">
+      <h1>📜 Detection History</h1>
+      <p>Review all your previously verified news articles and URL scans.</p>
+    </div>
+
+    {{ flash_messages() }}
+
+    <!-- Data Table Card -->
+    <section class="history-card">
+      <div class="table-container">
+        {% if history %}
+        <table>
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>News Snippet / Source</th>
+              <th>Type</th>
+              <th>Result</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in history %}
+            <tr>
+              <td>{{ item.created_at }}</td>
+              <td>{{ item.snippet or item.content or item.source_url }}</td>
+              <td>{{ item.input_type or 'Text Input' }}</td>
+              <td>
+                <span class="badge {{ 'badge-fake' if item.is_fake else 'badge-real' }}">{{ item.label }}</span>
+              </td>
+              <td><a href="{{ url_for('pages.result', detection_id=item.id) }}" class="view-link">View Details</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p style="padding: 20px; color: #666; text-align: center;">
+          No scans yet. <a href="{{ url_for('pages.dashboard') }}">Run your first analysis</a>.
+        </p>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

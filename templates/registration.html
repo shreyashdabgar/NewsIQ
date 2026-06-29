@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthGuard - Create Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Registration Card Container */
+    .register-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+      transition: transform 0.3s ease;
+    }
+
+    .register-container:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Header */
+    .register-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .register-header h2 {
+      color: #333333;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .register-header p {
+      color: #666666;
+      font-size: 14px;
+    }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      color: #333333;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 5px rgba(118, 75, 162, 0.3);
+    }
+
+    /* Terms and Conditions Box */
+    .form-actions {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 22px;
+      gap: 8px;
+    }
+
+    .terms-label a {
+      color: #764ba2;
+      text-decoration: none;
+    }
+
+    .terms-label a:hover {
+      text-decoration: underline;
+    }
+
+    /* Register Button */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #764ba2;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #667eea;
+    }
+
+    /* Footer Link */
+    .register-footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      color: #666666;
+    }
+
+    .register-footer a {
+      color: #764ba2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .register-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <div class="register-header">
+      <h2>Create Account</h2>
+      <p>Join Fake News Detection portal</p>
+    </div>
+
+    <div id="form-message" style="display:none;"></div>
+    {% from 'macros.html' import flash_messages %}
+    {{ flash_messages() }}
+    
+    <form class="register-form" method="POST" action="{{ url_for('pages.register') }}">
+      <div class="input-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="full_name" placeholder="John Doe" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+      </div>
+      
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+      </div>
+
+      <div class="input-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" name="confirm_password" placeholder="Repeat your password" required>
+      </div>
+      
+      <div class="form-actions">
+        <input type="checkbox" id="terms" required>
+        <label for="terms" class="terms-label">I agree to the <a href="#">Terms & Conditions</a></label>
+      </div>
+      
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+    
+    <div class="register-footer">
+      <p>Already have an account? <a href="{{ url_for('pages.login') }}">Login here</a></p>
+      <p><a href="{{ url_for('pages.home') }}">Go back to home page</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% macro flash_messages() %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endmacro %}
+
+{% macro nav_links(active='') %}
+<nav class="navbar">
+  <div class="logo">Fake News Detection</div>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('pages.home') }}" {% if active == 'home' %}class="active"{% endif %}>Home</a></li>
+    <li><a href="{{ url_for('pages.features') }}" {% if active == 'features' %}class="active"{% endif %}>Features</a></li>
+    <li><a href="{{ url_for('pages.how_it_works') }}" {% if active == 'how' %}class="active"{% endif %}>How It Works</a></li>
+    <li><a href="{{ url_for('pages.history') }}" {% if active == 'history' %}class="active"{% endif %}>History</a></li>
+    <li><a href="{{ url_for('pages.feedback') }}" {% if active == 'feedback' %}class="active"{% endif %}>Feedback</a></li>
+    <li><a href="{{ url_for('pages.dashboard') }}" {% if active == 'dashboard' %}class="active"{% endif %}>Analyze</a></li>
+    {% if session.get('user_name') %}
+      <li><a href="{{ url_for('pages.logout') }}" class="btn-login">Logout ({{ session.user_name.split()[0] }})</a></li>
+    {% else %}
+      <li><a href="{{ url_for('pages.login') }}" class="btn-login">Sign In</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endmacro %}

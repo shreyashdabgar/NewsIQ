@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #764ba2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #764ba2;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      background-color: transparent;
+      border: 2px solid #764ba2;
+      color: #764ba2;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #764ba2;
+      color: #ffffff;
+    }
+
+    /* Page Hero Banner Section */
+    .hero-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .hero-banner h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero-banner p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Vertical Timeline Section Layout */
+    .timeline-section {
+      padding: 60px 8%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    /* The vertical center guide line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 31px;
+      width: 4px;
+      background-color: #e2e8f0;
+      border-radius: 2px;
+    }
+
+    .timeline-block {
+      position: relative;
+      margin-bottom: 40px;
+      padding-left: 80px;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+      z-index: 2;
+    }
+
+    .timeline-content {
+      background-color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f1f5f9;
+    }
+
+    .timeline-content h3 {
+      font-size: 20px;
+      color: #222222;
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: #666666;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Footer Layout Component */
+    .footer {
+      background-color: #222222;
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      color: #aaaaaa;
+    }
+  </style>
+</head>
+<body>
+
+  {% from 'macros.html' import nav_links %}
+  {{ nav_links('how') }}
+
+  <!-- Title Introduction Area Banner -->
+  <header class="hero-banner">
+    <h1>System Processing Architecture</h1>
+    <p>Step-by-step breakdown of how data transforms from raw text strings into actionable truth values.</p>
+  </header>
+
+  <!-- Timeline Core Layout Section -->
+  <main class="timeline-section">
+    <div class="timeline">
+      
+      <!-- Processing Step 1 -->
+      <div class="timeline-block">
+        <div class="timeline-icon">📥</div>
+        <div class="timeline-content">
+          <h3>Step 1: Article Submission</h3>
+          <p>The system receives plain text paragraphs through the dashboard textarea panel or crawls specified live server target URLs to capture the main headline text elements automatically.</p>
+        </div>
+      </div>
+
+      <!-- Processing Step 2 -->
+      <div class="timeline-block">
+        <div class="timeline-icon">⚙️</div>
+        <div class="timeline-content">
+          <h3>Step 2: NLP Data Pre-processing</h3>
+          <p>Text strings are passed into a tokenization block. It standardizes input parameters by forcing lowercase conversions, stripping special characters, and dropping noise words (like "the", "is", "at") via static stopwords matrices.</p>
+        </div>
+      </div>
+
+      <!-- Processing Step 3 -->
+      <div class="timeline-block">
+        <div class="timeline-icon">📐</div>
+        <div class="timeline-content">
+          <h3>Step 3: Vectorization (TF-IDF Feature Extraction)</h3>
+          <p>Clean text arrays are mapped against mathematical term registries. Term Frequency-Inverse Document Frequency weightings are calculated to compute exact text relevance structures relative to standard informational phrasing footprints.</p>
+        </div>
+      </div>
+
+      <!-- Processing Step 4 -->
+      <div class="timeline-block">
+        <div class="timeline-icon">🧠</div>
+        <div class="timeline-content">
+          <h3>Step 4: Machine Learning Classification</h3>
+          <p>The vector arrays pass through pre-trained binary math classifiers (such as a PassiveAggressive Classifier model) which weigh prediction thresholds based on historic verified truth corpuses.</p>
+        </div>
+      </div>
+
+      <!-- Processing Step 5 -->
+      <div class="timeline-block">
+        <div class="timeline-icon">📊</div>
+        <div class="timeline-content">
+          <h3>Step 5: Output Metric Generation</h3>
+          <p>The algorithmic predictions are converted into dynamic percentage scales and absolute classification statuses (REAL / FAKE), which populate cleanly within your dashboard verification metrics panels.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Base Website Site Footer Component -->
+  <footer class="footer">
+    <p>&copy; 2026 TruthGuard System Project. Built for Fake News Detection Analysis.</p>
+  </footer>
+
+</body>
+</html>

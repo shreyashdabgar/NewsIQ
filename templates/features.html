@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthGuard - Core Features</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #764ba2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #764ba2;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      background-color: transparent;
+      border: 2px solid #764ba2;
+      color: #764ba2;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #764ba2;
+      color: #ffffff;
+    }
+
+    /* Features Hero Section */
+    .features-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .features-hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .features-hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Main Features Detail Section */
+    .details-container {
+      padding: 60px 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      margin-bottom: 60px;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    .feature-row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    @media (max-width: 768px) {
+      .feature-row, .feature-row:nth-child(even) {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+      }
+    }
+
+    .feature-graphic {
+      font-size: 70px;
+      background: #eef2ff;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+      color: #764ba2;
+    }
+
+    .feature-text h2 {
+      font-size: 24px;
+      color: #222222;
+      margin-bottom: 15px;
+    }
+
+    .feature-text p {
+      color: #666666;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* Technical Tech Stack Badges */
+    .tech-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .tech-badges {
+        justify-content: center;
+      }
+    }
+
+    .badge {
+      background-color: #f1f5f9;
+      color: #475569;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Footer Component */
+    .footer {
+      background-color: #222222;
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      color: #aaaaaa;
+    }
+  </style>
+</head>
+<body>
+
+  {% from 'macros.html' import nav_links %}
+  {{ nav_links('features') }}
+
+  <!-- Title Banner Section -->
+  <header class="features-hero">
+    <h1>System Capabilities</h1>
+    <p>Explore the core machine learning technologies powering our detection portal.</p>
+  </header>
+
+  <!-- In-depth Feature Breakdown List -->
+  <main class="details-container">
+    
+    <!-- Feature Module 1 -->
+    <div class="feature-row">
+      <div class="feature-graphic">📝</div>
+      <div class="feature-text">
+        <h2>Natural Language Processing (NLP)</h2>
+        <p>The system breaks down submitted text strings to check structural integrity, lexical complexity, and contextual abnormalities. It strips punctuation and uses text normalization to evaluate text patterns accurately.</p>
+        <div class="tech-badges">
+          <span class="badge">TF-IDF Vectorizer</span>
+          <span class="badge">Tokenization</span>
+          <span class="badge">Stopwords Removal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Module 2 -->
+    <div class="feature-row">
+      <div class="feature-graphic">🌐</div>
+      <div class="feature-text">
+        <h2>Live URL Source Cross-Scanning</h2>
+        <p>Instead of scanning raw text snippets, paste automated article links directly. The backend system crawls target landing pages, parses the headline text element, and compares metadata registries against known disinformation platforms.</p>
+        <div class="tech-badges">
+          <span class="badge">Web Scraping</span>
+          <span class="badge">Domain Authority Check</span>
+          <span class="badge">Blacklist Database</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Module 3 -->
+    <div class="feature-row">
+      <div class="feature-graphic">🧠</div>
+      <div class="feature-text">
+        <h2>Predictive Machine Learning Classifier</h2>
+        <p>Your input dataset is pushed through pre-trained binary machine learning models. The system instantly generates a prediction classification label alongside high-fidelity performance metrics indicating structural deception risks.</p>
+        <div class="tech-badges">
+          <span class="badge">PassiveAggressive Classifier</span>
+          <span class="badge">Naive Bayes</span>
+          <span class="badge">Logistic Regression</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer Component -->
+  <footer class="footer">
+    <p>&copy; Built for Fake News Detection Analysis.</p>
+  </footer>
+
+</body>
+</html>

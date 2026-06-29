@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Feedback</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/flash.css') }}">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Header & Navigation Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #764ba2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #764ba2;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      background-color: transparent;
+      border: 2px solid #764ba2;
+      color: #764ba2;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #764ba2;
+      color: #ffffff;
+    }
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Feedback Card Container */
+    .feedback-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 500px;
+      transition: transform 0.3s ease;
+    }
+
+    .feedback-container:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Header */
+    .feedback-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .feedback-header h2 {
+      color: #333333;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-header p {
+      color: #666666;
+      font-size: 14px;
+    }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      color: #333333;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input-group input, 
+    .input-group select, 
+    .input-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      background-color: #ffffff;
+    }
+
+    .input-group input:focus, 
+    .input-group select:focus, 
+    .input-group textarea:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 5px rgba(118, 75, 162, 0.3);
+    }
+
+    .input-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Radio Group for Rating */
+    .rating-group {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0 18px 0;
+      padding: 0 5px;
+    }
+
+    .rating-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #555555;
+      cursor: pointer;
+    }
+
+    .rating-option input {
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+      accent-color: #764ba2;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #764ba2;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background-color: #667eea;
+    }
+
+    /* Back Link */
+    .feedback-footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      color: #666666;
+    }
+
+    .feedback-footer a {
+      color: #764ba2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .feedback-footer a:hover {
+      text-decoration: underline;
+    }
+    
+  </style>
+</head>
+<body>
+  {% from 'macros.html' import nav_links, flash_messages %}
+  {{ nav_links('feedback') }}
+
+  <div class="feedback-container">
+    <div class="feedback-header">
+      <h2>📊 Share Your Feedback</h2>
+      <p>Help us improve accuracy and performance</p>
+    </div>
+
+    {{ flash_messages() }}
+    
+    <form class="feedback-form" method="POST" action="{{ url_for('pages.feedback') }}">
+      <div class="input-group">
+        <label for="username">Your Name (Optional)</label>
+        <input type="text" id="username" name="username" placeholder="John Doe">
+      </div>
+
+      <div class="input-group">
+        <label for="category">Feedback Category</label>
+        <select id="category" name="category" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="accuracy">Detection Accuracy Issues</option>
+          <option value="ui">UI/UX Design Suggestion</option>
+          <option value="bug">System Bug / Error</option>
+          <option value="other">Other Feature Request</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Rate System Accuracy</label>
+        <div class="rating-group">
+          <label class="rating-option">
+            <input type="radio" name="rating" value="1" required>
+            <span>1 (Poor)</span>
+          </label>
+          <label class="rating-option">
+            <input type="radio" name="rating" value="2">
+            <span>2</span>
+          </label>
+          <label class="rating-option">
+            <input type="radio" name="rating" value="3">
+            <span>3</span>
+          </label>
+          <label class="rating-option">
+            <input type="radio" name="rating" value="4">
+            <span>4</span>
+          </label>
+          <label class="rating-option">
+            <input type="radio" name="rating" value="5">
+            <span>5 (Great)</span>
+          </label>
+        </div>
+      </div>
+      
+      <div class="input-group">
+        <label for="comments">Detailed Description</label>
+        <textarea id="comments" name="comments" placeholder="Tell us about your experience or specify the article URL that failed verification..." required></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
+    
+    <div class="feedback-footer">
+      <p>Want to run another check? <a href="{{ url_for('pages.dashboard') }}">Go to Dashboard</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

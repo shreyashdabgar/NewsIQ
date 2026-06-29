@@ -1,0 +1,23 @@
+[
+  {
+    "id": "80372b30-ad9b-470c-9f64-7f2f0f7fecfe",
+    "full_name": "Admin User",
+    "email": "admin@truthguard.local",
+    "password_hash": "scrypt:32768:8:1$Np6LXdh0kvu55G39$8ac53bbf06c13d0b4122a2f34e42c34c23d983575e8c290ea393c658abe16871bc3239dd325e0d42fc90b0025d1a429720466d3065997dba0ee03444a9d789c6",
+    "created_at": "2026-06-27 | 05:34"
+  },
+  {
+    "id": "23551492-ef20-40de-bb31-527a1550309d",
+    "full_name": "shreyash dabgar",
+    "email": "dabgarshreyash199@gmail.com",
+    "password_hash": "scrypt:32768:8:1$yzNlkVso3SWVgnZV$40ae65cbca50cdcbeb50bcc584448152bb51bb0a83cea21c20e8c5422f742f81774e783a0b0a315c53a8a5b5cbf8b7e7414ab37ec723f9a361a44fde02278df5",
+    "created_at": "2026-06-27 | 06:58"
+  },
+  {
+    "id": "e5784397-c12c-4463-a0e9-2a772eb99d67",
+    "full_name": "priyal jadhav",
+    "email": "priyal@gmail.com",
+    "password_hash": "scrypt:32768:8:1$GoEa44R8YDtvkGRw$fe1904f3996a93ba029cf2fcbdf7b1855ba3017c44aa9c2ab19c1f7c30ad37b6f2b71a6f14ecb2800dad1d5f3cb875431e01652a608a52e1234a6b168390af78",
+    "created_at": "2026-06-27 | 07:28"
+  }
+]
